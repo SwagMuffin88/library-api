@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="library-api.ApplicationServices/library-api.ApplicationServices.csproj" />
+  <Project Path="library-api.Core/library-api.Core.csproj" />
+  <Project Path="library-api.Data/library-api.Data.csproj" />
+  <Project Path="library-api/library-api.csproj" />
+    
+</Solution>
