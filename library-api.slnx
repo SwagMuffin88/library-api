@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BackendTest/BackendTest.csproj" />
   <Project Path="library-api.ApplicationServices/library-api.ApplicationServices.csproj" />
   <Project Path="library-api.Core/library-api.Core.csproj" />
   <Project Path="library-api.Data/library-api.Data.csproj" />
