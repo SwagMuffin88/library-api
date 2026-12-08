@@ -48,19 +48,13 @@ namespace library_api.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("BookId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<Guid>("BookId1")
+                    b.Property<Guid>("BookId")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("LoanDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("ReaderId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<Guid>("ReaderId1")
+                    b.Property<Guid>("ReaderId")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("ReturnDate")
@@ -68,9 +62,9 @@ namespace library_api.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BookId1");
+                    b.HasIndex("BookId");
 
-                    b.HasIndex("ReaderId1");
+                    b.HasIndex("ReaderId");
 
                     b.ToTable("loans");
                 });
@@ -98,13 +92,13 @@ namespace library_api.Data.Migrations
                 {
                     b.HasOne("library_api.Core.Domain.Book", "Book")
                         .WithMany("Loans")
-                        .HasForeignKey("BookId1")
+                        .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("library_api.Core.Domain.Reader", "Reader")
                         .WithMany("Loans")
-                        .HasForeignKey("ReaderId1")
+                        .HasForeignKey("ReaderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
