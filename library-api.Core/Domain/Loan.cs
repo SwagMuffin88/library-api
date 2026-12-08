@@ -2,7 +2,7 @@ namespace library_api.Core.Domain;
 
 public class Loan
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public int BookId { get; set; }
     public Book Book { get; set; } = null!;

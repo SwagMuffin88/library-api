@@ -6,12 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
 
-var app = builder.Build();
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                       ?? "Data Source=library.db";
 
 builder.Services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlite(
-        builder.Configuration.GetConnectionString("DefaultConnection"))
-    );
+    options.UseSqlite(connectionString));
+
+var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
